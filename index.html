@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Rend le site lisible sur téléphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NG Portfolio Data &amp; IA</title>
+  
+  <!-- <link rel="icon" type="image/png" href="favicon.jpg"> -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <meta name="description" content="Portfolio d’un étudiant en informatique, à la recherche d’un stage en Big Data et IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#accueil">KABINDA NZE-NGUEMA Gaston H.</a>
+    <nav aria-label="Navigation principale">
+      <a href="#apropos">À propos</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. Accueil -->
+    <section id="accueil" class="hero">
+      <div class="hero-text">
+        <p class="hero-role">Étudiant en ingénierie informatique · Big Data et IA</p>
+        <h1>Je construis des projets de données de bout en bout : collecte, analyse, IA.</h1>
+        <p class="hero-lead">À la recherche d’un stage de 3mois en Big Data et Intelligence Artificielle. Voici mes projets, y compris ceux en cours, avec ma démarche.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+          <a class="btn btn-outline" href="#contact">Me contacter</a>
+        </div>
+      </div>
+      <img class="photo" src="photo_cv.jpg" alt="Photo de Gaston Kabinda Nze-Nguema">
+    </section>
+
+    <!-- 2. À propos -->
+    <section id="apropos" class="section">
+      <h2>À propos</h2>
+      <div class="about">
+        <p>Étudiant en ingénierie des systèmes informatiques à l’ISGA Rabat, je me spécialise dans la donnée et l’IA.
+           Je construis actuellement une série de projets sur le marché de l’emploi IT au Maroc, de la collecte des données jusqu’au modèle d’IA.
+           Je cherche un stage où appliquer ces compétences sur des projets concrets.</p>
+      </div>
+    </section>
+
+    <!-- 3. Compétences -->
+    <section id="competences" class="section section-alt">
+      <h2>Compétences</h2>
+      <div class="skills">
+        <div><h3>Langages</h3><p>Python, C++, Java, SQL</p></div>
+        <div><h3>Data et bases de données</h3><p>PostgreSQL, Oracle, Power BI</p></div>
+        <div><h3>IA et machine learning</h3><p>Pré-traitement, apprentissage supervisé et non supervisé</p></div>
+        <div><h3>Web</h3><p>HTML, CSS, React, Angular (bases)</p></div>
+        <div><h3>Mobile</h3><p>Android Studio (en cours)</p></div>
+        <div><h3>Outils</h3><p>Git, GitHub</p></div>
+      </div>
+    </section>
+
+    <!-- 4. Projets : les cartes sont générées par script.js à partir de projects.json -->
+    <section id="projets" class="section">
+      <h2>Projets</h2>
+      <div class="filters" role="group" aria-label="Filtrer par catégorie">
+        <button class="chip chip-all is-active" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="chip chip-data" data-filter="Data" aria-pressed="false">Data</button>
+        <button class="chip chip-ia" data-filter="IA" aria-pressed="false">IA</button>
+        <button class="chip chip-web" data-filter="Web" aria-pressed="false">Web</button>
+        <button class="chip chip-perso" data-filter="Personnel" aria-pressed="false">Personnel</button>
+      </div>
+      <div id="projects-grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 5. Parcours -->
+    <section id="parcours" class="section">
+      <h2>Parcours</h2>
+      <div class="path">
+
+        <div>
+          <h3>Formation</h3>
+          <ul>
+            <li><strong>Ingénierie des systèmes informatiques</strong><span>ISGA Rabat, 2026-2027</span></li>
+            <li><strong>Baccalauréat D(spécialité Sc. Physiques et SVT)</strong><span>Lycée d'Application Nelson Mandela, 2018-2019</span></li>
+            <li><strong>TOEIC : 910 / 990</strong><span>2026</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Stages</h3>
+          <ul>
+            <li><strong>Sofitel Rabat</strong><span>03/06/2026 au 03/07/2026 - Conception d’un site web de gestion des formations proposées par l’entreprise, avec le suivi de l’avancement de chaque employé.</span></li>
+            <li><strong>Pétradis</strong><span>01/07/2026 au 01/08/2026 2024 - Câblage d’armoires contenant des circuits électriques.</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li><strong><a href="https://www.linkedin.com/learning/certificates/c353419747502d4f94b292934d534b17e8a2ea6b79b3dbe656ac6411073e673f?trk=share_certificate" target="_blank">L'essentiel de PHP 8 </a></strong><span>LinkedIn Learning, 2026</span></li>
+            <li><strong><a href="https://www.linkedin.com/learning/certificates/659e1915f73a66071f365b2e7ae7b2e5d137a383541d458f65ddfcd4dbbefbcc?trk=share_certificate" target="_blank">PHP  La programmation orientee objet.pdf </a></strong><span>LinkedIn Learning, 2026</span></li>
+            <li><strong><a href="https://www.linkedin.com/learning/certificates/322ca022baecd9169b766723e7e5a538967bc04876fb9d8d1f20654b8cb20dad?trk=share_certificate" target="_blank">Les fondamentaux des réseaux </a></strong><span>LinkedIn Learning, 2026</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section id="contact" class="section section-alt">
+      <h2>Contact</h2>
+      <p class="contact-text">Disponible pour un stage de 3mois à partir de 07/2027. Le plus simple est de m’écrire.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:nzegaston.h@gmail.com">Envoyer un email</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/gaston-nze-9639a3305" target="_blank">LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/nzgst-cod" target="_blank">GitHub</a>
+        <a class="btn btn-outline" href="mailto:nzegaston.h@gmail.com?subject=Demande de CV">Demander mon CV</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 KABINDA NZE-NGUEMA Gaston H.</footer>
+
+</body>
+</html>

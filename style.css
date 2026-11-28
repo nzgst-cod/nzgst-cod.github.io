@@ -1,0 +1,139 @@
+/* ---------- 1. Variables : toutes les couleurs au même endroit ---------- */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f4f4f2;
+  --text: #1f2328;
+  --muted: #5b616a;
+  --border: #e3e3df;
+
+  /* Une couleur par catégorie : fond pâle (bg), texte (fg), bande de carte (bar) */
+  --data-bg: #e5f4e4;  --data-fg: #1e6b3c;  --data-bar: #7fc38f;
+  --ia-bg: #efedff;    --ia-fg: #5b3fc4;    --ia-bar: #a99af0;
+  --web-bg: #e7f1fb;   --web-fg: #1b5fa8;   --web-bar: #8fbbe8;
+  --perso-bg: #f9ece7; --perso-fg: #9a4a1c; --perso-bar: #e8a98a;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  font-family: "Manrope", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+:focus-visible { outline: 3px solid var(--web-fg); outline-offset: 2px; }
+
+/* ---------- 3. Barre de navigation (collée en haut) ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: 12px 32px;
+  align-items: center; justify-content: space-between;
+  padding: 18px clamp(20px, 6vw, 80px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 800; font-size: 18px; text-decoration: none; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.topbar nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+.topbar nav a:hover { color: var(--text); }
+
+/* ---------- 4. Sections ---------- */
+.section { padding: 72px clamp(20px, 6vw, 80px); }
+.section-alt { background: var(--bg-alt); }
+.section h2 { font-size: 30px; font-weight: 800; margin-bottom: 32px; }
+
+/* ---------- 5. Accueil (texte à gauche, photo à droite) ---------- */
+.hero {
+  padding: 96px clamp(20px, 6vw, 80px) 88px;
+  background: var(--bg-alt);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 48px;
+}
+.hero-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px; }
+.hero-role { margin: 0; font-weight: 600; color: var(--muted); }
+.hero h1 { font-size: clamp(32px, 5.5vw, 56px); font-weight: 800; max-width: 760px; }
+.hero-lead { margin: 0; font-size: 19px; color: #4a5058; max-width: 620px; }
+.hero .photo { width: 240px; height: 240px; }
+
+/* ---------- 6. Boutons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn {
+  display: inline-block; padding: 13px 26px;
+  border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none;
+  border: 1px solid var(--text);
+}
+.btn-primary { background: var(--text); color: #fff; }
+.btn-primary:hover { background: #3a4048; }
+.btn-outline:hover { background: var(--text); color: #fff; }
+
+/* ---------- 7. À propos et photo ---------- */
+.about { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.about p { margin: 0; flex: 1 1 320px; max-width: 640px; font-size: 17px; color: #4a5058; }
+.photo {
+  width: 200px; height: 200px; border-radius: 16px; object-fit: cover;
+  background: #e3e3df; color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600;
+}
+
+/* ---------- 8. Compétences ---------- */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.skills h3 { font-size: 15px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.skills p { margin: 0; }
+
+/* ---------- 9. Filtres ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.chip {
+  font: inherit; font-size: 14px; font-weight: 700;
+  padding: 8px 18px; border: 2px solid transparent; border-radius: 999px; cursor: pointer;
+}
+.chip-all { background: var(--text); color: #fff; }
+.chip-data { background: var(--data-bg); color: var(--data-fg); }
+.chip-ia { background: var(--ia-bg); color: var(--ia-fg); }
+.chip-web { background: var(--web-bg); color: var(--web-fg); }
+.chip-perso { background: var(--perso-bg); color: var(--perso-fg); }
+.chip.is-active { border-color: var(--text); }  /* le filtre actif est cerclé */
+
+/* ---------- 10. Cartes de projets ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.card {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 24px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 12px;
+  border-top: 8px solid var(--border);
+}
+.card h3 { font-size: 20px; font-weight: 700; }
+.card p { margin: 0; font-size: 15px; color: #4a5058; }
+.tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.tech { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.tech li { font-size: 13px; color: var(--muted); padding: 2px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.card a { font-weight: 700; font-size: 14px; }
+
+/* Statuts : la classe est générée par script.js à partir du texte du statut */
+.status { align-self: flex-start; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.status-en-cours { background: var(--text); color: #fff; }
+.status-a-venir { border: 1px dashed #8a9099; color: var(--muted); }
+.status-termine { background: var(--data-bg); color: var(--data-fg); }
+
+/* Une classe par catégorie : elle colore la bande et l’étiquette de la carte */
+.cat-Data { border-top-color: var(--data-bar); }       .cat-Data .tag { background: var(--data-bg); color: var(--data-fg); }
+.cat-IA { border-top-color: var(--ia-bar); }           .cat-IA .tag { background: var(--ia-bg); color: var(--ia-fg); }
+.cat-Web { border-top-color: var(--web-bar); }         .cat-Web .tag { background: var(--web-bg); color: var(--web-fg); }
+.cat-Personnel { border-top-color: var(--perso-bar); } .cat-Personnel .tag { background: var(--perso-bg); color: var(--perso-fg); }
+
+/* ---------- 11. Parcours ---------- */
+#parcours { border-top: 1px solid var(--border); }
+.path { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
+.path h3 { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+.path ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.path li strong { display: block; }
+.path li span { display: block; font-size: 14px; color: var(--muted); }
+
+/* ---------- 12. Contact et pied de page ---------- */
+.contact-text { margin: 0 0 24px; font-size: 17px; color: #4a5058; max-width: 560px; }
+.footer { padding: 28px clamp(20px, 6vw, 80px); color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

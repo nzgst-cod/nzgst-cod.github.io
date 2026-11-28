@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Pipeline des offres d’emploi IT au Maroc",
+    "category": "Data",
+    "summary": "Collecte automatisée, nettoyage et stockage des offres dans PostgreSQL.",
+    "tech": ["Python", "PostgreSQL", "Automatisation"],
+    "status": "En cours",
+    "link": ""
+  },
+  {
+    "title": "Dashboard du marché de l’emploi IT",
+    "category": "Data",
+    "summary": "Compétences demandées, villes et évolution dans le temps.",
+    "tech": ["Power BI", "PostgreSQL"],
+    "status": "À venir",
+    "link": ""
+  },
+  {
+    "title": "Extraction de compétences à partir des offres",
+    "category": "IA",
+    "summary": "Détection des technologies demandées dans les annonces, avec une démo interactive.",
+    "tech": ["Python", "NLP", "Streamlit"],
+    "status": "À venir",
+    "link": ""
+  },
+  {
+    "title": "SOFITELLER : suivi des formations des employés",
+    "category": "Web",
+    "summary": "Application web de gestion des formations et de suivi de l’avancement par employé, avec authentification sécurisée et deux rôles (RH et consultation).",
+    "tech": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "Vite", "JWT", "Vercel / Render"],
+    "status": "Terminé",
+    "link": ""
+  }
+]
